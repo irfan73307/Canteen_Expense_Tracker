@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SASTRA University - Canteen Expense Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="theme.js"></script>
+</head>
+<body class="start-page">
+  <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode">
+    <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  </button>
+  <div class="hero">
+    <h1 class="start-title">SASTRA University Canteen Expense Tracker</h1>
+    <p>Part of SASTRA University Campus</p>
+  </div>
+
+  <div class="container start-container">
+  <div id="theme-chooser" class="theme-chooser" aria-label="Theme chooser"></div>
+    <div class="canteen-buttons">
+      <a class="canteen-card" href="index.html?canteen=KC"><span class="emoji">🍽️</span><span class="label">KC</span></a>
+      <a class="canteen-card" href="index.html?canteen=Southern%20Canopy"><span class="emoji">🌿</span><span class="label">Southern Canopy</span></a>
+      <a class="canteen-card" href="index.html?canteen=North%20Block"><span class="emoji">🧭</span><span class="label">North Block</span></a>
+      <a class="canteen-card" href="index.html?canteen=Main%20Canteen"><span class="emoji">🏛️</span><span class="label">Main Canteen</span></a>
+      <a class="canteen-card" href="index.html?canteen=Cafe"><span class="emoji">☕</span><span class="label">Cafe</span></a>
+    </div>
+  </div>
+
+  <footer class="site-footer" role="contentinfo">© 2025 SASTRA University | <a href="#" class="site-link">Privacy</a> | <a href="#" class="site-link">Terms</a></footer>
+
+  <script>
+  (function(){
+      const KEY = 'start.theme';
+      const body = document.body;
+      const btn = document.getElementById('theme-toggle');
+
+      // Load saved preference
+  // Use shared theme manager
+  const prefs = (window.AppTheme && window.AppTheme.readPrefs) ? window.AppTheme.readPrefs() : { theme: 'blue', dark: false };
+  if (prefs.dark) { body.classList.add('dark'); btn.setAttribute('aria-pressed','true'); btn.dataset.on = '1'; }
+  if (window.AppTheme) window.AppTheme.applyTheme(prefs.theme, prefs.dark);
+  if (window.AppTheme) window.AppTheme.initThemeChips('theme-chooser');
+      btn.addEventListener('click', () => {
+        body.classList.toggle('dark');
+        const on = body.classList.contains('dark');
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        btn.dataset.on = on ? '1' : '0';
+        if (window.AppTheme) {
+          const cur = window.AppTheme.readPrefs();
+          window.AppTheme.writePrefs(cur.theme, on);
+        } else {
+          localStorage.setItem(KEY, on ? 'dark' : 'light');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

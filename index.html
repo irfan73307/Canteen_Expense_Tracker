@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SASTRA University - Canteen Expense Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="theme.js"></script>
+</head>
+<body class="tracker-page">
+  <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle dark mode" aria-pressed="false" title="Toggle dark mode">
+    <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+    <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+  </button>
+  <div class="hero">
+    <h1>Welcome to the Intelligent Expense Tracker</h1>
+  <p class="brand-note">Part of SASTRA University Campus</p>
+  <p id="canteen-subtitle" class="hero-subtitle">Track your expenses smartly with a clean & modern interface</p>
+  <p class="hero-subactions"><a class="hero-change" href="start.html">Change canteen</a></p>
+  </div>
+
+  <div class="container">
+    <!-- Expense Form -->
+    <form id="expence-form">
+      <label for="amount">Amount</label>
+      <input type="number" step="0.01" name="amount" id="amount" placeholder="Enter amount..." required>
+
+      <label for="category">Category</label>
+      <select name="category" id="category" required>
+        <option value="">Select category</option>
+        <option>Food</option>
+        <option>Travel</option>
+        <option>Snacks</option>
+        <option>Other</option>
+      </select>
+
+      <label for="date">Date</label>
+      <input type="date" name="date" id="date" required>
+
+      <label for="description">Description (optional)</label>
+      <input type="text" name="description" id="description" placeholder="Add a note...">
+
+      <button type="submit">+ Add Expense</button>
+    </form>
+
+    <!-- Controls -->
+    <div class="controls">
+      <label>Filter:
+        <select id="filter-category">
+          <option value="">All</option>
+          <option>Food</option>
+          <option>Travel</option>
+          <option>Snacks</option>
+          <option>Other</option>
+        </select>
+      </label>
+  <button id="refresh" type="button" class="btn btn-refresh">Refresh</button>
+  <button id="clear-all" type="button" class="btn btn-clear">Clear All</button>
+    </div>
+
+    <!-- Summary -->
+    <div id="summary">Total: ₹0</div>
+
+    <!-- Expenses Area (variant by canteen) -->
+    <section id="expenses-area">
+      <div class="table-section variant-table" id="variant-table">
+        <table id="expenses-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Category</th>
+              <th>Description</th>
+              <th>Amount</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+          <tfoot>
+            <tr class="total-row">
+              <td colspan="3" class="total-label">Total</td>
+              <td id="table-total-amount">₹0.00</td>
+              <td id="table-total-count" title="Items count">0 items</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+      <div class="grid-section variant-grid" id="variant-grid" style="display:none">
+        <div id="grid-container" class="grid-container"></div>
+      </div>
+      <div class="list-section variant-list" id="variant-list" style="display:none">
+        <ul id="list-container" class="list-container"></ul>
+      </div>
+    </section>
+  </div>
+
+  
+
+  <!-- Chatbot Container -->
+<div id="chatbot-container" class="container">
+  <h2>Expense Chatbot</h2>
+  <div id="chat-window"></div>
+  <div id="chat-suggestions" aria-label="Chat suggestions"></div>
+  <form id="chat-form" autocomplete="off">
+    <input type="text" id="chat-input" placeholder="Type your message here…" autocomplete="off" />
+    <button type="submit" class="btn-send" aria-label="Send message">
+      <span>Send</span>
+      <svg class="icon-send" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="22" y1="2" x2="11" y2="13"></line>
+        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+      </svg>
+    </button>
+  </form>
+</div>
+
+<!-- Site Footer (common) -->
+  <footer id="site-footer" class="site-footer" role="contentinfo" aria-live="polite"></footer>
+
+
+  <script src="tracker.js"></script>
+  <script>
+    (function(){
+      const KEY = 'tracker.theme';
+      const body = document.body;
+      const btn = document.getElementById('theme-toggle');
+      const prefs = (window.AppTheme && window.AppTheme.readPrefs) ? window.AppTheme.readPrefs() : { theme: 'blue', dark: false };
+      if (prefs.dark) { body.classList.add('dark'); btn.setAttribute('aria-pressed','true'); btn.dataset.on = '1'; }
+      if (window.AppTheme) window.AppTheme.applyTheme(prefs.theme, prefs.dark);
+      btn.addEventListener('click', () => {
+        body.classList.toggle('dark');
+        const on = body.classList.contains('dark');
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        btn.dataset.on = on ? '1' : '0';
+        localStorage.setItem(KEY, on ? 'dark' : 'light');
+      });
+    })();
+  </script>
+  <script>
+    (function(){
+      const params = new URLSearchParams(window.location.search);
+      const canteen = params.get('canteen');
+      const p = document.getElementById('canteen-subtitle');
+      if (canteen && p) {
+        p.innerHTML = '';
+        p.append(document.createTextNode('Canteen: '));
+        const badge = document.createElement('span');
+        badge.className = 'canteen-name';
+        badge.textContent = canteen;
+        p.append(badge);
+        p.append(document.createTextNode(' — Track your expenses smartly with a clean & modern interface'));
+      }
+      // add canteen class to body
+      if (canteen) {
+        const slug = canteen.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+        document.body.classList.add('canteen-' + slug);
+      }
+      // Switch layout based on canteen
+      const vTable = document.getElementById('variant-table');
+      const vGrid = document.getElementById('variant-grid');
+      const vList = document.getElementById('variant-list');
+  if (canteen === 'KC' || canteen === 'Main Canteen') {
+        vTable.style.display = '';
+        vGrid.style.display = 'none';
+        vList.style.display = 'none';
+  } else if (canteen === 'Cafe' || canteen === 'Southern Canopy') {
+        vTable.style.display = 'none';
+        vGrid.style.display = '';
+        vList.style.display = 'none';
+      } else if (canteen === 'North Block') {
+        vTable.style.display = 'none';
+        vGrid.style.display = 'none';
+        vList.style.display = '';
+      } else {
+        vTable.style.display = 'none';
+        vGrid.style.display = 'none';
+        vList.style.display = '';
+      }
+    })();
+  </script>
+</body>
+</html>
